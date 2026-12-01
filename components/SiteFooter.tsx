@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { SERVICES_DATA } from "@/lib/servicesData";
+import BrandLogo from "@/components/BrandLogo";
 
 declare global {
   interface Window {
@@ -161,9 +162,19 @@ function SiteFooterContent() {
         </div>
 
         <div className="border-t border-neutral-300/60 dark:border-white/10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 dark:text-neutral-400">
-          <p className="text-center sm:text-left">
-            © {mounted ? year : 2026} Javeria Shabbir. Designed and built by Javeria.
-          </p>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/"
+              onClick={handleHomeNav}
+              aria-label="Home"
+              className="inline-flex items-center shrink-0"
+            >
+              <BrandLogo size="lg" />
+            </Link>
+            <p className="text-center sm:text-left">
+              © {mounted ? year : 2026} Javeria Shabbir. Designed and built by Javeria.
+            </p>
+          </div>
 
           <Link
             href="/#contact"
