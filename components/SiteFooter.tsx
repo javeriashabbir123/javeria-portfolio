@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { SERVICES_DATA } from "@/lib/servicesData";
 
-export default function SiteFooter() {
+function SiteFooterContent() {
   const router = useRouter();
   const pathname = usePathname();
   const [localTime, setLocalTime] = useState<string>("12:50pm");
@@ -176,5 +176,13 @@ export default function SiteFooter() {
         </div>
       </div>
     </footer>
+  );
+}
+
+export default function SiteFooter() {
+  return (
+    <Suspense fallback={null}>
+      <SiteFooterContent />
+    </Suspense>
   );
 }
