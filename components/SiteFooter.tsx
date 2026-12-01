@@ -5,10 +5,16 @@ import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { SERVICES_DATA } from "@/lib/servicesData";
 
+declare global {
+  interface Window {
+    __openServiceDoor?: (slug: string) => void;
+  }
+}
+
 function SiteFooterContent() {
   const router = useRouter();
   const pathname = usePathname();
-  const [localTime, setLocalTime] = useState<string>("12:50pm");
+  const [localTime, setLocalTime] = useState<string>("8:31pm");
   const [year, setYear] = useState<number>(2026);
   const [mounted, setMounted] = useState<boolean>(false);
 
@@ -148,7 +154,7 @@ function SiteFooterContent() {
               <ul className="space-y-2.5 text-neutral-800 dark:text-neutral-200">
                 <li>Available for work</li>
                 <li>Remote-first, worldwide</li>
-                <li>Local time {mounted ? localTime : "12:50pm"}</li>
+                <li>Local time {mounted ? localTime : "8:31pm"}</li>
               </ul>
             </div>
           </div>

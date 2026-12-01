@@ -1,160 +1,115 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { useRouter, usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
 import { SERVICES_DATA } from "@/lib/servicesData";
 
-declare global {
-  interface Window {
-    __openServiceDoor?: (slug: string) => void;
-  }
-}
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
 
-function NavbarInner() {
-  const pathname = usePathname();
-  const router = useRouter();
-  const [dateTimeText, setDateTimeText] = useState("8:34pm • 30 November, 2026");
-
-  useEffect(() => {
-    const updateClock = () => {
-      const now = new Date();
-      const timeStr = now
-        .toLocaleTimeString("en-US", {
-          timeZone: "Asia/Karachi",
-          hour: "numeric",
-          minute: "2-digit",
-          hour12: true,
-        })
-        .toLowerCase()
-        .replace(" ", "");
-
-      const dateStr = now.toLocaleDateString("en-GB", {
-        timeZone: "Asia/Karachi",
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      });
-
-      setDateTimeText(`${timeStr} • ${dateStr}`);
-    };
-
-    updateClock();
-    const timer = setInterval(updateClock, 30000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const handleHomeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (pathname?.startsWith("/services/")) {
-      e.preventDefault();
-      const slug = pathname.replace("/services/", "").split("/")[0];
-      try {
-        if (slug) {
-          sessionStorage.setItem("closingServiceSlug", slug);
-          sessionStorage.setItem("returningFromService", slug);
-        }
-      } catch {}
-      router.push("/");
-    }
-  };
-
-  const handleServiceClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    slug: string
-  ) => {
-    e.preventDefault();
-    try {
-      sessionStorage.setItem("enteringServiceSlug", slug);
-      sessionStorage.setItem("activeServiceDoor", slug);
-      sessionStorage.setItem("selectedService", slug);
-      sessionStorage.removeItem("closingServiceSlug");
-      sessionStorage.removeItem("returningFromService");
-    } catch {}
-
-    if (pathname === "/" && typeof window.__openServiceDoor === "function") {
-      window.__openServiceDoor(slug);
-    } else {
-      router.push(`/services/${slug}`);
-    }
-  };
-
-  const handleStoryClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (pathname === "/") {
-      const el = document.getElementById("timeline");
-      if (el) {
-        e.preventDefault();
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }
-  };
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full backdrop-blur-xl bg-[#f6f5f2]/75 dark:bg-[#1c1a19]/75 border-b border-neutral-300/60 dark:border-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_6px_28px_rgba(0,0,0,0.45)] transition-colors duration-500">
-      <nav className="flex flex-wrap justify-between items-center max-w-6xl mx-auto px-6 py-3.5 text-xs sm:text-sm gap-4">
-        <div className="flex flex-wrap items-center gap-5 sm:gap-6">
-          <Link
-            href="/"
-            onClick={handleHomeClick}
-            className={`transition pb-0.5 ${
-              pathname === "/"
-                ? "font-semibold border-b-2 border-neutral-900 dark:border-white opacity-100"
-                : "opacity-70 hover:opacity-100"
-            }`}
-          >
+    <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-white/75 dark:bg-[#12110f]/75 border-b border-neutral-200/70 dark:border-white/10 transition-colors duration-300">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+        {/* Desktop Links */}
+        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-neutral-800 dark:text-neutral-200">
+          <Link href="/" className="hover:opacity-70 transition">
             Home
           </Link>
 
-          {SERVICES_DATA.map((service) => {
-            const servicePath = `/services/${service.slug}`;
-            const isActive = pathname === servicePath;
-            return (
-              <Link
-                key={service.slug}
-                href={servicePath}
-                onClick={(e) => handleServiceClick(e, service.slug)}
-                className={`transition pb-0.5 ${
-                  isActive
-                    ? "font-semibold border-b-2 border-neutral-900 dark:border-white opacity-100"
-                    : "opacity-70 hover:opacity-100"
-                }`}
-              >
-                {service.navLabel}
-              </Link>
-            );
-          })}
+          {SERVICES_DATA.map((service) => (
+            <Link
+              key={service.slug}
+              href={`/services/${service.slug}`}
+              className="hover:opacity-70 transition whitespace-nowrap"
+            >
+              {service.navLabel}
+            </Link>
+          ))}
 
           <Link
             href="/#timeline"
-            onClick={handleStoryClick}
-            className="opacity-70 hover:opacity-100 transition pb-0.5"
+            className="hover:opacity-70 transition whitespace-nowrap"
           >
             My story
           </Link>
+
           <Link
             href="/#contact"
-            className="opacity-70 hover:opacity-100 transition pb-0.5"
+            className="hover:opacity-70 transition whitespace-nowrap"
           >
             Contact
           </Link>
-        </div>
+        </nav>
 
-        <div className="mr-12 hidden md:flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/50 dark:bg-white/5 backdrop-blur-md border border-neutral-300/80 dark:border-white/15 text-xs opacity-90">
-          <span className="opacity-65">Local time</span>
-          <span className="font-medium">{dateTimeText}</span>
+        {/* Mobile Brand + Hamburger Button */}
+        <div className="flex md:hidden items-center justify-between w-full">
+          <Link
+            href="/"
+            onClick={closeMenu}
+            className="text-sm font-semibold tracking-tight text-neutral-900 dark:text-neutral-100"
+          >
+            Javeria.
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            className="p-2 rounded-lg border border-neutral-300/80 dark:border-white/15 text-neutral-900 dark:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-white/10 transition cursor-pointer"
+          >
+            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
-      </nav>
+      </div>
+
+      {/* Mobile Dropdown Menu */}
+      {menuOpen && (
+        <div className="md:hidden border-t border-neutral-200/80 dark:border-white/10 bg-white/95 dark:bg-[#151412]/95 backdrop-blur-lg px-5 py-4">
+          <nav className="flex flex-col space-y-3 text-sm font-medium text-neutral-800 dark:text-neutral-200">
+            <Link
+              href="/"
+              onClick={closeMenu}
+              className="py-1.5 hover:opacity-70 transition"
+            >
+              Home
+            </Link>
+
+            <div className="border-t border-neutral-200/70 dark:border-white/10 pt-2.5 flex flex-col space-y-2.5">
+              {SERVICES_DATA.map((service) => (
+                <Link
+                  key={service.slug}
+                  href={`/services/${service.slug}`}
+                  onClick={closeMenu}
+                  className="py-1 hover:opacity-70 transition"
+                >
+                  {service.navLabel}
+                </Link>
+              ))}
+            </div>
+
+            <div className="border-t border-neutral-200/70 dark:border-white/10 pt-2.5 flex flex-col space-y-2.5">
+              <Link
+                href="/#timeline"
+                onClick={closeMenu}
+                className="py-1 hover:opacity-70 transition"
+              >
+                My story
+              </Link>
+              <Link
+                href="/#contact"
+                onClick={closeMenu}
+                className="py-1 hover:opacity-70 transition"
+              >
+                Contact
+              </Link>
+            </div>
+          </nav>
+        </div>
+      )}
     </header>
-  );
-}
-
-export default function Navbar() {
-  return (
-    <Suspense
-      fallback={
-        <header className="sticky top-0 z-50 w-full h-14 backdrop-blur-xl bg-[#f6f5f2]/75 dark:bg-[#1c1a19]/75 border-b border-neutral-300/60 dark:border-white/10" />
-      }
-    >
-      <NavbarInner />
-    </Suspense>
   );
 }
