@@ -224,7 +224,7 @@ function PcScreenMedia({
           src={media.src}
           alt={altText}
           initial={{ y: "0%" }}
-          animate={isPaused ? undefined : { y: ["0%", "-38%", "0%"] }}
+          animate={isPaused ? undefined : { y: ["0%", "-22%", "0%"] }}
           transition={
             isPaused
               ? { duration: 0.25 }
@@ -515,6 +515,16 @@ function ServiceShowcaseContent({
       media: { type: "video", src: "/videos/project-3.mp4" },
     },
     3: {
+      badge: "WEB SYSTEM • INTERNSHIP",
+      title: "Smart School System",
+      subtitle: "CodeIgniter School Management & Courses",
+      description:
+        "Worked during an internship on a CodeIgniter-based school management system, handling course creation and management, assisting with school staff training in Islamabad, and providing IT support.",
+      pills: ["CodeIgniter", "Course setup", "IT & staff support"],
+      mediaNote: "Screen recording of the system",
+      media: { type: "video", src: "/videos/project-4.mp4" },
+    },
+    4: {
       badge: "WEB SERVICE",
       title: "On-Page & Technical SEO",
       subtitle: "Search Visibility & Site Structure",
@@ -524,7 +534,7 @@ function ServiceShowcaseContent({
       mediaNote: "Web optimization overview",
       scene: "seo",
     },
-    4: {
+    5: {
       badge: "WEB SERVICE",
       title: "Backups & Update Safety",
       subtitle: "Reliable Recovery & Safe Rollouts",
@@ -534,7 +544,7 @@ function ServiceShowcaseContent({
       mediaNote: "Backup & update workflow",
       scene: "backup",
     },
-    5: {
+    6: {
       badge: "WEB SERVICE",
       title: "Ongoing Website Maintenance",
       subtitle: "Fixes, Polish & Continuous Support",

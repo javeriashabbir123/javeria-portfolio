@@ -52,6 +52,18 @@ const WEB_MODULES: WebModuleItem[] = [
     footerNote: "Curated for Web Development portfolio showcase",
     previewImage: "/images/hero-avatar.png",
   },
+  {
+    number: "04",
+    slugLabel: "04 / web-development",
+    kicker: "WEB SYSTEM • INTERNSHIP",
+    title: "Smart School System — CodeIgniter Management & Courses",
+    subtitle: "CODEIGNITER SCHOOL SYSTEM, COURSE SETUP & IT SUPPORT",
+    description:
+      "Worked during an internship on a CodeIgniter-based school management system, handling course creation and management, assisting with school staff training in Islamabad, and providing IT support.",
+    tags: ["CodeIgniter", "Course Management", "IT & Staff Support"],
+    footerNote: "Internship experience • School management & training",
+    previewImage: "/images/smart-school.png",
+  },
 ];
 
 export default function WebDevShowcase() {
