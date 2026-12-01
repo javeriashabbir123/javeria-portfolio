@@ -9,6 +9,24 @@ import AmbientBackground from "@/components/AmbientBackground";
 import ThemeCord from "@/components/ThemeCord";
 import BackToDoorsButton from "@/components/BackToDoorsButton";
 
+interface ProjectMedia {
+  type: "image" | "video";
+  src: string;
+}
+
+type MonitorSceneType = "seo" | "backup" | "maintenance";
+
+interface CustomProjectOverride {
+  badge: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  pills: string[];
+  mediaNote: string;
+  media?: ProjectMedia;
+  scene?: MonitorSceneType;
+}
+
 interface StackCardProps {
   point: string;
   idx: number;
@@ -18,6 +36,232 @@ interface StackCardProps {
   serviceTagline: string;
   serviceSlug: string;
   tags: string[];
+  override?: CustomProjectOverride;
+}
+
+function AnimatedServiceScene({ scene }: { scene?: MonitorSceneType }) {
+  if (scene === "seo") {
+    return (
+      <div className="p-4 space-y-2.5 text-left">
+        <div className="rounded-lg bg-white/[0.04] border border-white/10 px-3 py-1.5 flex items-center justify-between text-[10px] font-mono text-neutral-300">
+          <span className="truncate">/services/web-development</span>
+          <span className="text-amber-300 shrink-0 ml-2">SEO & Structure</span>
+        </div>
+
+        <div className="rounded-xl bg-white/[0.05] border border-white/10 p-3 space-y-2">
+          <div className="flex items-center justify-between text-[10px] font-mono text-neutral-400">
+            <span>&lt;title&gt;</span>
+            <span>&lt;meta name=&quot;description&quot;&gt;</span>
+          </div>
+          <div className="space-y-1.5 pt-0.5">
+            <div className="flex items-center justify-between text-[11px] text-neutral-200 font-mono">
+              <span>H1</span>
+              <span className="text-neutral-400">Main Page Headline</span>
+            </div>
+            <div className="flex items-center justify-between text-[11px] text-neutral-200 font-mono">
+              <span>H2 / H3</span>
+              <span className="text-neutral-400">Section & Feature Hierarchy</span>
+            </div>
+            <div className="flex items-center justify-between text-[11px] text-neutral-200 font-mono">
+              <span>alt / links</span>
+              <span className="text-neutral-400">Descriptive Media & Routes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (scene === "backup") {
+    return (
+      <div className="p-4 space-y-2.5 text-left">
+        <div className="rounded-lg bg-white/[0.04] border border-white/10 px-3 py-1.5 flex items-center justify-between text-[10px] font-mono text-neutral-300">
+          <span>release-safety-workflow</span>
+          <span className="text-amber-300">Backup & Rollback</span>
+        </div>
+
+        <div className="rounded-xl bg-white/[0.05] border border-white/10 p-3 space-y-2 text-[11px]">
+          <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
+            <span className="font-mono text-neutral-200">01. Snapshot</span>
+            <span className="text-neutral-400">Files + Database / Repo</span>
+          </div>
+          <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
+            <span className="font-mono text-neutral-200">02. Update</span>
+            <span className="text-neutral-400">Theme, Plugins & Packages</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-neutral-200">03. Verify</span>
+            <span className="text-neutral-400">Routes, Forms & Restore Point</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="p-4 space-y-2.5 text-left">
+      <div className="rounded-lg bg-white/[0.04] border border-white/10 px-3 py-1.5 flex items-center justify-between text-[10px] font-mono text-neutral-300">
+        <span>ui-maintenance-scope</span>
+        <span className="text-amber-300">Post-Launch Care</span>
+      </div>
+
+      <div className="rounded-xl bg-white/[0.05] border border-white/10 p-3 space-y-2 text-[11px]">
+        <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
+          <span className="font-mono text-neutral-200">Responsive UI</span>
+          <span className="text-neutral-400">Mobile, Tablet & Desktop</span>
+        </div>
+        <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
+          <span className="font-mono text-neutral-200">UI & Bug Fixes</span>
+          <span className="text-neutral-400">Spacing, States & Layout</span>
+        </div>
+        <div className="flex items-center justify-between">
+          <span className="font-mono text-neutral-200">Content Updates</span>
+          <span className="text-neutral-400">Sections, Media & Copy</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PcScreenMedia({
+  media,
+  altText,
+  isPaused,
+  scene,
+}: {
+  media?: ProjectMedia;
+  altText: string;
+  isPaused: boolean;
+  scene?: MonitorSceneType;
+}) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid || media?.type !== "video") return;
+    if (isPaused) {
+      vid.pause();
+    } else {
+      vid.play().catch(() => {});
+    }
+  }, [isPaused, media?.type]);
+
+  if (media?.type === "video") {
+    return (
+      <div className="relative w-full h-full bg-[#0d0d0c] flex items-center justify-center overflow-hidden">
+        <motion.div
+          animate={
+            isPaused
+              ? undefined
+              : {
+                  scale: [1, 1.03, 1],
+                  y: ["0%", "-3%", "0%"],
+                }
+          }
+          transition={
+            isPaused
+              ? { duration: 0.25 }
+              : {
+                  duration: 12,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }
+          }
+          className="w-full h-full flex items-center justify-center"
+        >
+          <video
+            ref={videoRef}
+            src={media.src}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-contain"
+          />
+        </motion.div>
+      </div>
+    );
+  }
+
+  if (media?.type === "image") {
+    return (
+      <div className="relative w-full h-full bg-[#0d0d0c] flex items-center justify-center overflow-hidden">
+        <motion.img
+          src={media.src}
+          alt={altText}
+          initial={{ y: "0%" }}
+          animate={isPaused ? undefined : { y: ["0%", "-38%", "0%"] }}
+          transition={
+            isPaused
+              ? { duration: 0.25 }
+              : {
+                  duration: 12,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }
+          }
+          className="w-full h-auto min-h-full object-contain object-top"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative w-full h-full bg-[#121110] overflow-hidden flex items-center">
+      <motion.div
+        animate={isPaused ? undefined : { y: ["0%", "-12%", "0%"] }}
+        transition={
+          isPaused
+            ? { duration: 0.25 }
+            : {
+                duration: 10,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }
+        }
+        className="w-full"
+      >
+        <AnimatedServiceScene scene={scene} />
+      </motion.div>
+    </div>
+  );
+}
+
+function PcMonitorFrame({
+  children,
+  tiltDirection = 1,
+}: {
+  children: React.ReactNode;
+  tiltDirection?: number;
+}) {
+  return (
+    <div
+      style={{ perspective: 1000 }}
+      className="w-full max-w-[430px] flex flex-col items-center select-none"
+    >
+      <motion.div
+        whileHover={{
+          rotateY: tiltDirection * 7,
+          rotateX: 2.5,
+          scale: 1.02,
+        }}
+        transition={{ type: "spring", stiffness: 220, damping: 20 }}
+        style={{ transformStyle: "preserve-3d" }}
+        className="w-full flex flex-col items-center"
+      >
+        {/* Dark Bezel PC Monitor Display with Subtle Silver Rim */}
+        <div className="w-full aspect-[16/10] rounded-2xl border-[6px] border-[#1c1b1a] ring-1 ring-white/20 bg-[#0d0d0c] overflow-hidden shadow-[0_20px_45px_rgba(0,0,0,0.55)]">
+          {children}
+        </div>
+
+        {/* Metallic Silver Neck Stand */}
+        <div className="w-20 sm:w-24 h-7 sm:h-8 bg-gradient-to-b from-[#7a7975] via-[#b8b7b2] to-[#6e6d69] shadow-inner" />
+
+        {/* Metallic Silver Base */}
+        <div className="w-32 sm:w-40 h-2.5 rounded-full bg-gradient-to-r from-[#6c6b67] via-[#d2d1cc] to-[#6c6b67] shadow-md" />
+      </motion.div>
+    </div>
+  );
 }
 
 function StackedShowcaseCard({
@@ -29,9 +273,13 @@ function StackedShowcaseCard({
   serviceTagline,
   serviceSlug,
   tags,
+  override,
 }: StackCardProps) {
   const cardRef = useRef<HTMLDivElement | null>(null);
   const isEven = idx % 2 === 1;
+  const isWebDev = serviceSlug === "web-development";
+
+  const [isPaused, setIsPaused] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: cardRef,
@@ -49,6 +297,15 @@ function StackedShowcaseCard({
 
   const stickyTop = 76 + idx * 14;
 
+  const displayTitle = override?.title ?? point;
+  const displaySubtitle = override?.subtitle ?? serviceTagline;
+  const displayDescription =
+    override?.description ??
+    `Designed and implemented as part of ${serviceTitle} with focus on clarity, usability, and smooth real-world execution across devices.`;
+  const displayPills = override?.pills ?? tags;
+  const displayNote =
+    override?.mediaNote ?? `Curated for ${serviceTitle} portfolio showcase`;
+
   return (
     <div
       ref={cardRef}
@@ -64,41 +321,55 @@ function StackedShowcaseCard({
           y: brightnessY,
           transformOrigin: "top center",
         }}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
         className="rounded-[28px] bg-gradient-to-b from-[#f7f5f0] to-[#eae5db] dark:from-[#262422] dark:to-[#181715] border border-black/12 dark:border-white/[0.09] p-6 sm:p-10 md:p-12 shadow-[0_-10px_28px_rgba(0,0,0,0.08),0_22px_50px_rgba(0,0,0,0.2)] dark:shadow-[0_-12px_35px_rgba(0,0,0,0.55),0_26px_65px_rgba(0,0,0,0.78)]"
       >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
           {/* Visual Showcase Frame */}
           <div
-            className={`md:col-span-6 flex items-center justify-center ${
+            className={`md:col-span-6 flex flex-col items-center justify-center ${
               isEven ? "md:order-2" : "md:order-1"
             }`}
           >
-            <div className="w-full max-w-[340px] rounded-2xl bg-black/15 dark:bg-black/45 border border-black/10 dark:border-white/[0.07] p-5 sm:p-6">
-              <div className="rounded-xl bg-[#f4f2ed] dark:bg-[#141312] border border-black/10 dark:border-white/10 overflow-hidden shadow-lg">
-                <div className="h-6 px-3 bg-black/5 dark:bg-white/[0.03] border-b border-black/10 dark:border-white/[0.06] flex items-center justify-between">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-neutral-400/60" />
-                    <span className="w-2 h-2 rounded-full bg-neutral-400/60" />
-                    <span className="w-2 h-2 rounded-full bg-neutral-400/60" />
+            {isWebDev ? (
+              <PcMonitorFrame tiltDirection={isEven ? -1 : 1}>
+                <PcScreenMedia
+                  media={override?.media}
+                  altText={displayTitle}
+                  isPaused={isPaused}
+                  scene={override?.scene}
+                />
+              </PcMonitorFrame>
+            ) : (
+              /* Existing Frame for All Other Services */
+              <div className="w-full max-w-[340px] rounded-2xl bg-black/15 dark:bg-black/45 border border-black/10 dark:border-white/[0.07] p-5 sm:p-6">
+                <div className="rounded-xl bg-[#f4f2ed] dark:bg-[#141312] border border-black/10 dark:border-white/10 overflow-hidden shadow-lg">
+                  <div className="h-6 px-3 bg-black/5 dark:bg-white/[0.03] border-b border-black/10 dark:border-white/[0.06] flex items-center justify-between">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-neutral-400/60" />
+                      <span className="w-2 h-2 rounded-full bg-neutral-400/60" />
+                      <span className="w-2 h-2 rounded-full bg-neutral-400/60" />
+                    </div>
+                    <span className="text-[10px] font-mono opacity-55">
+                      0{idx + 1} / {serviceSlug}
+                    </span>
                   </div>
-                  <span className="text-[10px] font-mono opacity-55">
-                    0{idx + 1} / {serviceSlug}
-                  </span>
-                </div>
 
-                <div className="p-4 sm:p-5 space-y-3">
-                  <div className="inline-block px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/25">
-                    {serviceNavLabel}
+                  <div className="p-4 sm:p-5 space-y-3">
+                    <div className="inline-block px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/25">
+                      {serviceNavLabel}
+                    </div>
+                    <p className="text-sm sm:text-base font-bold leading-snug text-neutral-900 dark:text-neutral-100">
+                      {point}
+                    </p>
+                    <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+                      {serviceTagline}
+                    </p>
                   </div>
-                  <p className="text-sm sm:text-base font-bold leading-snug text-neutral-900 dark:text-neutral-100">
-                    {point}
-                  </p>
-                  <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
-                    {serviceTagline}
-                  </p>
                 </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Editorial Details Column */}
@@ -112,40 +383,35 @@ function StackedShowcaseCard({
                 0{idx + 1}
               </div>
               <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400">
-                {serviceTitle} • MODULE
+                {override?.badge ?? `${serviceTitle} • MODULE`}
               </span>
             </div>
 
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.12] text-neutral-900 dark:text-white">
-              {point}
+              {displayTitle}
             </h2>
 
             <p className="text-sm font-medium text-neutral-600 dark:text-neutral-400">
-              {serviceTagline}
+              {displaySubtitle}
             </p>
 
             <p className="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
-              Designed and implemented as part of{" "}
-              <span className="font-semibold text-neutral-900 dark:text-neutral-100">
-                {serviceTitle}
-              </span>{" "}
-              with focus on clarity, usability, and smooth real-world execution
-              across devices.
+              {displayDescription}
             </p>
 
             <div className="flex flex-wrap gap-2 pt-1">
-              {tags.map((tag) => (
+              {displayPills.slice(0, 3).map((pill) => (
                 <span
-                  key={tag}
-                  className="px-3 py-1 rounded-full text-xs font-medium bg-black/[0.05] dark:bg-white/[0.06] text-neutral-700 dark:text-neutral-300 border border-black/10 dark:border-white/10"
+                  key={pill}
+                  className="px-3.5 py-1 rounded-full text-xs font-medium bg-black/[0.05] dark:bg-white/[0.06] text-neutral-700 dark:text-neutral-200 border border-black/10 dark:border-white/12"
                 >
-                  {tag}
+                  {pill}
                 </span>
               ))}
             </div>
 
             <p className="pt-2 text-xs text-neutral-500 dark:text-neutral-400">
-              • Curated for {serviceTitle} portfolio showcase
+              • {displayNote}
             </p>
           </div>
         </div>
@@ -183,6 +449,86 @@ function ServiceShowcaseContent({
     ["End-to-End", "Scalable", "Production Ready"],
   ];
 
+  const webOverrides: Record<number, CustomProjectOverride> = {
+    0: {
+      badge: "WEBSITE BUILD",
+      title: "Skills Share Hub",
+      subtitle: "WordPress & Elementor Website",
+      description:
+        "Built in WordPress with Elementor—featuring structured sections, responsive layouts, and clean user flow for sharing and exploring skills.",
+      pills: ["WordPress", "Elementor", "Responsive layout"],
+      mediaNote: "Screen recording of the build",
+      media: { type: "video", src: "/videos/project-1.mp4" },
+    },
+    1: {
+      badge: "WEBSITE BUILD",
+      title: "MST Service",
+      subtitle: "WordPress Service Website",
+      description:
+        "Built in WordPress with clear service sections, FAQ layout, and responsive design across desktop and mobile screens.",
+      pills: ["WordPress", "Service pages", "Responsive layout"],
+      mediaNote: "Screen recording of the build",
+      media: { type: "video", src: "/videos/project-2.mp4" },
+    },
+    2: {
+      badge: "WEB APP • DASHBOARD",
+      title: "SpendWise",
+      subtitle: "Personal Finance SaaS Dashboard",
+      description:
+        "Interactive finance dashboard with expense & income tracking, transaction filters, analytics charts, currency converter, and light/dark UI.",
+      pills: ["Finance dashboard", "Interactive UI", "Light & dark mode"],
+      mediaNote: "Screen recording of the build",
+      media: { type: "video", src: "/videos/project-3.mp4" },
+    },
+    3: {
+      badge: "WEB SKILL • SEO",
+      title: "On-Page & Technical SEO",
+      subtitle: "Semantic Structure & Search Readiness",
+      description:
+        "Structuring clean headings, page titles, meta descriptions, and accessible markup so pages are organized and search-friendly.",
+      pills: ["Heading hierarchy", "Meta tags", "Clean routing"],
+      mediaNote: "Website structure & SEO practice",
+      scene: "seo",
+    },
+    4: {
+      badge: "WEB SKILL • RELIABILITY",
+      title: "Backups & Update Safety",
+      subtitle: "Safe Rollouts & Recovery Readiness",
+      description:
+        "Keeping backups and restore points ready before updating themes, plugins, or code so live sites stay stable.",
+      pills: ["Site backups", "Safe updates", "Rollback ready"],
+      mediaNote: "Safe deployment & backup practice",
+      scene: "backup",
+    },
+    5: {
+      badge: "WEB SKILL • MAINTENANCE",
+      title: "Ongoing Website Maintenance",
+      subtitle: "Responsive Polish, Fixes & Updates",
+      description:
+        "Refining layouts across screen sizes, resolving UI issues, and updating sections/content as a website evolves.",
+      pills: ["Responsive UI", "Bug fixes", "Content updates"],
+      mediaNote: "Ongoing web maintenance practice",
+      scene: "maintenance",
+    },
+  };
+
+  const isWebDev = slug === "web-development";
+  const webItems = Object.entries(webOverrides)
+    .sort(([a], [b]) => Number(a) - Number(b))
+    .map(([key, ov]) => ({
+      idx: Number(key),
+      point: ov.title,
+      override: ov,
+    }));
+
+  const cardsToRender = isWebDev
+    ? webItems
+    : service.points.map((point, idx) => ({
+        idx,
+        point,
+        override: undefined as CustomProjectOverride | undefined,
+      }));
+
   return (
     <div className="relative min-h-screen flex flex-col text-neutral-900 dark:text-[#ece9e4] transition-colors duration-500 overflow-x-clip">
       <AmbientBackground />
@@ -192,17 +538,18 @@ function ServiceShowcaseContent({
 
         {/* Stacked Cards Deck with Scroll Depth */}
         <div className="space-y-16 pb-16">
-          {service.points.map((point, idx) => (
+          {cardsToRender.map(({ point, idx, override }) => (
             <StackedShowcaseCard
               key={idx}
               point={point}
               idx={idx}
-              total={service.points.length}
+              total={cardsToRender.length}
               serviceTitle={service.title}
               serviceNavLabel={service.navLabel}
               serviceTagline={service.tagline}
               serviceSlug={service.slug}
               tags={tagsByIndex[idx % tagsByIndex.length]}
+              override={override}
             />
           ))}
         </div>
