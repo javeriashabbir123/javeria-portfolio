@@ -42,30 +42,39 @@ interface StackCardProps {
 function AnimatedServiceScene({ scene }: { scene?: MonitorSceneType }) {
   if (scene === "seo") {
     return (
-      <div className="p-4 space-y-2.5 text-left">
-        <div className="rounded-lg bg-white/[0.04] border border-white/10 px-3 py-1.5 flex items-center justify-between text-[10px] font-mono text-neutral-300">
-          <span className="truncate">/services/web-development</span>
-          <span className="text-amber-300 shrink-0 ml-2">SEO & Structure</span>
+      <div className="p-4 space-y-3 text-left">
+        <div className="flex items-center justify-between text-[10px] font-mono text-amber-300/90">
+          <span>SEO & STRUCTURE OVERVIEW</span>
+          <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
+            Structured
+          </span>
         </div>
 
-        <div className="rounded-xl bg-white/[0.05] border border-white/10 p-3 space-y-2">
-          <div className="flex items-center justify-between text-[10px] font-mono text-neutral-400">
-            <span>&lt;title&gt;</span>
-            <span>&lt;meta name=&quot;description&quot;&gt;</span>
+        <div className="rounded-xl bg-white/[0.05] border border-white/10 p-3 space-y-1.5">
+          <p className="text-[10px] text-neutral-400 truncate">
+            https://portfolio.dev/services/web-development
+          </p>
+          <p className="text-xs font-bold text-sky-300 truncate">
+            Clean Headings, Metadata & Semantic Pages
+          </p>
+          <p className="text-[10px] text-neutral-300 leading-snug">
+            Organized page hierarchy, clear navigation routes, and responsive
+            layouts built for search clarity.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-3 gap-2">
+          <div className="rounded-lg bg-white/[0.04] border border-white/10 p-2">
+            <p className="text-[9px] text-neutral-400">Projects</p>
+            <p className="text-xs font-bold text-amber-300">3 Built</p>
           </div>
-          <div className="space-y-1.5 pt-0.5">
-            <div className="flex items-center justify-between text-[11px] text-neutral-200 font-mono">
-              <span>H1</span>
-              <span className="text-neutral-400">Main Page Headline</span>
-            </div>
-            <div className="flex items-center justify-between text-[11px] text-neutral-200 font-mono">
-              <span>H2 / H3</span>
-              <span className="text-neutral-400">Section & Feature Hierarchy</span>
-            </div>
-            <div className="flex items-center justify-between text-[11px] text-neutral-200 font-mono">
-              <span>alt / links</span>
-              <span className="text-neutral-400">Descriptive Media & Routes</span>
-            </div>
+          <div className="rounded-lg bg-white/[0.04] border border-white/10 p-2">
+            <p className="text-[9px] text-neutral-400">Stack</p>
+            <p className="text-xs font-bold text-amber-300">WP + Next</p>
+          </div>
+          <div className="rounded-lg bg-white/[0.04] border border-white/10 p-2">
+            <p className="text-[9px] text-neutral-400">Layouts</p>
+            <p className="text-xs font-bold text-emerald-300">Responsive</p>
           </div>
         </div>
       </div>
@@ -75,23 +84,31 @@ function AnimatedServiceScene({ scene }: { scene?: MonitorSceneType }) {
   if (scene === "backup") {
     return (
       <div className="p-4 space-y-2.5 text-left">
-        <div className="rounded-lg bg-white/[0.04] border border-white/10 px-3 py-1.5 flex items-center justify-between text-[10px] font-mono text-neutral-300">
-          <span>release-safety-workflow</span>
-          <span className="text-amber-300">Backup & Rollback</span>
+        <div className="flex items-center justify-between text-[10px] font-mono text-amber-300/90">
+          <span>BACKUP & UPDATE WORKFLOW</span>
+          <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/25">
+            Protected
+          </span>
         </div>
 
-        <div className="rounded-xl bg-white/[0.05] border border-white/10 p-3 space-y-2 text-[11px]">
-          <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
-            <span className="font-mono text-neutral-200">01. Snapshot</span>
-            <span className="text-neutral-400">Files + Database / Repo</span>
+        <div className="space-y-2">
+          <div className="flex items-center justify-between rounded-lg bg-white/[0.05] border border-white/10 px-3 py-2 text-[11px]">
+            <span className="text-neutral-200 font-medium">
+              Site Files & Database Backup
+            </span>
+            <span className="text-[10px] text-emerald-300">Pre-Update</span>
           </div>
-          <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
-            <span className="font-mono text-neutral-200">02. Update</span>
-            <span className="text-neutral-400">Theme, Plugins & Packages</span>
+          <div className="flex items-center justify-between rounded-lg bg-white/[0.05] border border-white/10 px-3 py-2 text-[11px]">
+            <span className="text-neutral-200 font-medium">
+              Theme, Plugin & UI Updates
+            </span>
+            <span className="text-[10px] text-amber-300">Tested</span>
           </div>
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-neutral-200">03. Verify</span>
-            <span className="text-neutral-400">Routes, Forms & Restore Point</span>
+          <div className="flex items-center justify-between rounded-lg bg-white/[0.05] border border-white/10 px-3 py-2 text-[11px]">
+            <span className="text-neutral-200 font-medium">
+              Restore & Rollback Readiness
+            </span>
+            <span className="text-[10px] text-sky-300">Available</span>
           </div>
         </div>
       </div>
@@ -99,24 +116,41 @@ function AnimatedServiceScene({ scene }: { scene?: MonitorSceneType }) {
   }
 
   return (
-    <div className="p-4 space-y-2.5 text-left">
-      <div className="rounded-lg bg-white/[0.04] border border-white/10 px-3 py-1.5 flex items-center justify-between text-[10px] font-mono text-neutral-300">
-        <span>ui-maintenance-scope</span>
-        <span className="text-amber-300">Post-Launch Care</span>
+    <div className="p-4 space-y-3 text-left">
+      <div className="flex items-center justify-between text-[10px] font-mono text-amber-300/90">
+        <span>MAINTENANCE & UI ANALYTICS</span>
+        <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
+          Continuous
+        </span>
       </div>
 
-      <div className="rounded-xl bg-white/[0.05] border border-white/10 p-3 space-y-2 text-[11px]">
-        <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
-          <span className="font-mono text-neutral-200">Responsive UI</span>
-          <span className="text-neutral-400">Mobile, Tablet & Desktop</span>
+      <div className="space-y-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3">
+        <div>
+          <div className="flex justify-between text-[10px] text-neutral-300 mb-1">
+            <span>Responsive UI & Layout Polish</span>
+            <span>Desktop + Mobile</span>
+          </div>
+          <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+            <div className="h-full w-[92%] rounded-full bg-amber-400" />
+          </div>
         </div>
-        <div className="flex items-center justify-between border-b border-white/10 pb-1.5">
-          <span className="font-mono text-neutral-200">UI & Bug Fixes</span>
-          <span className="text-neutral-400">Spacing, States & Layout</span>
+        <div>
+          <div className="flex justify-between text-[10px] text-neutral-300 mb-1">
+            <span>Bug Fixes & Section Updates</span>
+            <span>Active Care</span>
+          </div>
+          <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+            <div className="h-full w-[88%] rounded-full bg-emerald-400" />
+          </div>
         </div>
-        <div className="flex items-center justify-between">
-          <span className="font-mono text-neutral-200">Content Updates</span>
-          <span className="text-neutral-400">Sections, Media & Copy</span>
+        <div>
+          <div className="flex justify-between text-[10px] text-neutral-300 mb-1">
+            <span>WordPress & Frontend Builds</span>
+            <span>3 Projects</span>
+          </div>
+          <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+            <div className="h-full w-[90%] rounded-full bg-sky-400" />
+          </div>
         </div>
       </div>
     </div>
@@ -209,12 +243,12 @@ function PcScreenMedia({
   return (
     <div className="relative w-full h-full bg-[#121110] overflow-hidden flex items-center">
       <motion.div
-        animate={isPaused ? undefined : { y: ["0%", "-12%", "0%"] }}
+        animate={isPaused ? undefined : { y: ["0%", "-14%", "0%"] }}
         transition={
           isPaused
             ? { duration: 0.25 }
             : {
-                duration: 10,
+                duration: 9,
                 repeat: Infinity,
                 ease: "easeInOut",
               }
@@ -481,33 +515,33 @@ function ServiceShowcaseContent({
       media: { type: "video", src: "/videos/project-3.mp4" },
     },
     3: {
-      badge: "WEB SKILL • SEO",
+      badge: "WEB SERVICE",
       title: "On-Page & Technical SEO",
-      subtitle: "Semantic Structure & Search Readiness",
+      subtitle: "Search Visibility & Site Structure",
       description:
-        "Structuring clean headings, page titles, meta descriptions, and accessible markup so pages are organized and search-friendly.",
-      pills: ["Heading hierarchy", "Meta tags", "Clean routing"],
-      mediaNote: "Website structure & SEO practice",
+        "Clean heading hierarchy, semantic markup, clear page structure, and organized routes to support search discoverability.",
+      pills: ["Page structure", "Clean URLs", "SEO basics"],
+      mediaNote: "Web optimization overview",
       scene: "seo",
     },
     4: {
-      badge: "WEB SKILL • RELIABILITY",
+      badge: "WEB SERVICE",
       title: "Backups & Update Safety",
-      subtitle: "Safe Rollouts & Recovery Readiness",
+      subtitle: "Reliable Recovery & Safe Rollouts",
       description:
-        "Keeping backups and restore points ready before updating themes, plugins, or code so live sites stay stable.",
-      pills: ["Site backups", "Safe updates", "Rollback ready"],
-      mediaNote: "Safe deployment & backup practice",
+        "Regular site backups, pre-update safety checks, and restore readiness so updates stay safe and reversible.",
+      pills: ["Site backups", "Safe updates", "Recovery ready"],
+      mediaNote: "Backup & update workflow",
       scene: "backup",
     },
     5: {
-      badge: "WEB SKILL • MAINTENANCE",
+      badge: "WEB SERVICE",
       title: "Ongoing Website Maintenance",
-      subtitle: "Responsive Polish, Fixes & Updates",
+      subtitle: "Fixes, Polish & Continuous Support",
       description:
-        "Refining layouts across screen sizes, resolving UI issues, and updating sections/content as a website evolves.",
-      pills: ["Responsive UI", "Bug fixes", "Content updates"],
-      mediaNote: "Ongoing web maintenance practice",
+        "Post-launch UI fixes, responsive layout refinements, and ongoing updates as websites grow.",
+      pills: ["Bug fixes", "UI polish", "Ongoing support"],
+      mediaNote: "Maintenance & UI care overview",
       scene: "maintenance",
     },
   };
