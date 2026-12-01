@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Javeria Shabbir | Web Developer & Designer",
+  title: "Javeria Shabbir | Web Developer & UI/UX Designer",
   description: "Portfolio of Javeria Shabbir",
 };
 

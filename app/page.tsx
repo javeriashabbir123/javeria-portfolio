@@ -20,7 +20,7 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
               <div className="md:col-span-6 self-center py-8 sm:py-10">
                 <p className="text-xs uppercase tracking-widest opacity-60 mb-3">
-                  WordPress &amp; Web Creator
+                  • Independent Freelancer
                 </p>
                 <h1 className="text-4xl sm:text-6xl font-bold tracking-tight leading-tight">
                   Hi, I&apos;m Javeria.
