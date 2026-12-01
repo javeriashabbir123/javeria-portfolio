@@ -515,11 +515,11 @@ function ServiceShowcaseContent({
       media: { type: "video", src: "/videos/project-3.mp4" },
     },
     3: {
-      badge: "WEB SYSTEM • INTERNSHIP",
+      badge: "WEB SYSTEM",
       title: "Smart School System",
       subtitle: "CodeIgniter School Management & Courses",
       description:
-        "Worked during an internship on a CodeIgniter-based school management system, handling course creation and management, assisting with school staff training in Islamabad, and providing IT support.",
+        "CodeIgniter-based school management system featuring course creation and management, student and fee workflows, staff training across schools in Islamabad, and ongoing IT support.",
       pills: ["CodeIgniter", "Course setup", "IT & staff support"],
       mediaNote: "Screen recording of the system",
       media: { type: "video", src: "/videos/project-4.mp4" },
