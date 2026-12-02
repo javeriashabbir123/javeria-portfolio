@@ -14,8 +14,6 @@ interface ProjectMedia {
   src: string;
 }
 
-type MonitorSceneType = "seo" | "backup" | "maintenance";
-
 interface CustomProjectOverride {
   badge: string;
   title: string;
@@ -24,7 +22,6 @@ interface CustomProjectOverride {
   pills: string[];
   mediaNote: string;
   media?: ProjectMedia;
-  scene?: MonitorSceneType;
 }
 
 interface StackCardProps {
@@ -39,134 +36,14 @@ interface StackCardProps {
   override?: CustomProjectOverride;
 }
 
-function AnimatedServiceScene({ scene }: { scene?: MonitorSceneType }) {
-  if (scene === "seo") {
-    return (
-      <div className="p-4 space-y-3 text-left">
-        <div className="flex items-center justify-between text-[10px] font-mono text-amber-300/90">
-          <span>SEO & STRUCTURE OVERVIEW</span>
-          <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
-            Structured
-          </span>
-        </div>
-
-        <div className="rounded-xl bg-white/[0.05] border border-white/10 p-3 space-y-1.5">
-          <p className="text-[10px] text-neutral-400 truncate">
-            https://portfolio.dev/services/web-development
-          </p>
-          <p className="text-xs font-bold text-sky-300 truncate">
-            Clean Headings, Metadata & Semantic Pages
-          </p>
-          <p className="text-[10px] text-neutral-300 leading-snug">
-            Organized page hierarchy, clear navigation routes, and responsive
-            layouts built for search clarity.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-3 gap-2">
-          <div className="rounded-lg bg-white/[0.04] border border-white/10 p-2">
-            <p className="text-[9px] text-neutral-400">Projects</p>
-            <p className="text-xs font-bold text-amber-300">3 Built</p>
-          </div>
-          <div className="rounded-lg bg-white/[0.04] border border-white/10 p-2">
-            <p className="text-[9px] text-neutral-400">Stack</p>
-            <p className="text-xs font-bold text-amber-300">WP + Next</p>
-          </div>
-          <div className="rounded-lg bg-white/[0.04] border border-white/10 p-2">
-            <p className="text-[9px] text-neutral-400">Layouts</p>
-            <p className="text-xs font-bold text-emerald-300">Responsive</p>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (scene === "backup") {
-    return (
-      <div className="p-4 space-y-2.5 text-left">
-        <div className="flex items-center justify-between text-[10px] font-mono text-amber-300/90">
-          <span>BACKUP & UPDATE WORKFLOW</span>
-          <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/25">
-            Protected
-          </span>
-        </div>
-
-        <div className="space-y-2">
-          <div className="flex items-center justify-between rounded-lg bg-white/[0.05] border border-white/10 px-3 py-2 text-[11px]">
-            <span className="text-neutral-200 font-medium">
-              Site Files & Database Backup
-            </span>
-            <span className="text-[10px] text-emerald-300">Pre-Update</span>
-          </div>
-          <div className="flex items-center justify-between rounded-lg bg-white/[0.05] border border-white/10 px-3 py-2 text-[11px]">
-            <span className="text-neutral-200 font-medium">
-              Theme, Plugin & UI Updates
-            </span>
-            <span className="text-[10px] text-amber-300">Tested</span>
-          </div>
-          <div className="flex items-center justify-between rounded-lg bg-white/[0.05] border border-white/10 px-3 py-2 text-[11px]">
-            <span className="text-neutral-200 font-medium">
-              Restore & Rollback Readiness
-            </span>
-            <span className="text-[10px] text-sky-300">Available</span>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="p-4 space-y-3 text-left">
-      <div className="flex items-center justify-between text-[10px] font-mono text-amber-300/90">
-        <span>MAINTENANCE & UI ANALYTICS</span>
-        <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
-          Continuous
-        </span>
-      </div>
-
-      <div className="space-y-2.5 rounded-xl bg-white/[0.04] border border-white/10 p-3">
-        <div>
-          <div className="flex justify-between text-[10px] text-neutral-300 mb-1">
-            <span>Responsive UI & Layout Polish</span>
-            <span>Desktop + Mobile</span>
-          </div>
-          <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
-            <div className="h-full w-[92%] rounded-full bg-amber-400" />
-          </div>
-        </div>
-        <div>
-          <div className="flex justify-between text-[10px] text-neutral-300 mb-1">
-            <span>Bug Fixes & Section Updates</span>
-            <span>Active Care</span>
-          </div>
-          <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
-            <div className="h-full w-[88%] rounded-full bg-emerald-400" />
-          </div>
-        </div>
-        <div>
-          <div className="flex justify-between text-[10px] text-neutral-300 mb-1">
-            <span>WordPress & Frontend Builds</span>
-            <span>3 Projects</span>
-          </div>
-          <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
-            <div className="h-full w-[90%] rounded-full bg-sky-400" />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function PcScreenMedia({
   media,
   altText,
   isPaused,
-  scene,
 }: {
   media?: ProjectMedia;
   altText: string;
   isPaused: boolean;
-  scene?: MonitorSceneType;
 }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
@@ -224,7 +101,7 @@ function PcScreenMedia({
           src={media.src}
           alt={altText}
           initial={{ y: "0%" }}
-          animate={isPaused ? undefined : { y: ["0%", "-22%", "0%"] }}
+          animate={isPaused ? undefined : { y: ["0%", "-38%", "0%"] }}
           transition={
             isPaused
               ? { duration: 0.25 }
@@ -240,25 +117,7 @@ function PcScreenMedia({
     );
   }
 
-  return (
-    <div className="relative w-full h-full bg-[#121110] overflow-hidden flex items-center">
-      <motion.div
-        animate={isPaused ? undefined : { y: ["0%", "-14%", "0%"] }}
-        transition={
-          isPaused
-            ? { duration: 0.25 }
-            : {
-                duration: 9,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }
-        }
-        className="w-full"
-      >
-        <AnimatedServiceScene scene={scene} />
-      </motion.div>
-    </div>
-  );
+  return null;
 }
 
 function PcMonitorFrame({
@@ -372,7 +231,6 @@ function StackedShowcaseCard({
                   media={override?.media}
                   altText={displayTitle}
                   isPaused={isPaused}
-                  scene={override?.scene}
                 />
               </PcMonitorFrame>
             ) : (
@@ -505,6 +363,16 @@ function ServiceShowcaseContent({
       media: { type: "video", src: "/videos/project-2.mp4" },
     },
     2: {
+      badge: "LIVE CLIENT WEBSITE • 3D UI",
+      title: "Iqbal Traders Pvt Ltd",
+      subtitle: "Interactive 3D Packaging & Corporate Website",
+      description:
+        "Live corporate website featuring a 3D product view with hover/3D rotation and zoom—plus a live 'Print your own shop name on it' customizer that prints the typed shop name onto the bag, carton, and CAD screen, alongside EN/Urdu support and product catalogs.",
+      pills: ["3D product view", "Shop name bag print", "Zoom & 3D hover"],
+      mediaNote: "Screen recording of the build",
+      media: { type: "video", src: "/videos/project-3.mp4" },
+    },
+    3: {
       badge: "WEB APP • DASHBOARD",
       title: "SpendWise",
       subtitle: "Personal Finance SaaS Dashboard",
@@ -512,9 +380,9 @@ function ServiceShowcaseContent({
         "Interactive finance dashboard with expense & income tracking, transaction filters, analytics charts, currency converter, and light/dark UI.",
       pills: ["Finance dashboard", "Interactive UI", "Light & dark mode"],
       mediaNote: "Screen recording of the build",
-      media: { type: "video", src: "/videos/project-3.mp4" },
+      media: { type: "video", src: "/videos/project-4.mp4" },
     },
-    3: {
+    4: {
       badge: "WEB SYSTEM",
       title: "Smart School System",
       subtitle: "CodeIgniter School Management & Courses",
@@ -522,37 +390,7 @@ function ServiceShowcaseContent({
         "CodeIgniter-based school management system featuring course creation and management, student and fee workflows, staff training across schools in Islamabad, and ongoing IT support.",
       pills: ["CodeIgniter", "Course setup", "IT & staff support"],
       mediaNote: "Screen recording of the system",
-      media: { type: "video", src: "/videos/project-4.mp4" },
-    },
-    4: {
-      badge: "WEB SERVICE",
-      title: "On-Page & Technical SEO",
-      subtitle: "Search Visibility & Site Structure",
-      description:
-        "Clean heading hierarchy, semantic markup, clear page structure, and organized routes to support search discoverability.",
-      pills: ["Page structure", "Clean URLs", "SEO basics"],
-      mediaNote: "Web optimization overview",
-      scene: "seo",
-    },
-    5: {
-      badge: "WEB SERVICE",
-      title: "Backups & Update Safety",
-      subtitle: "Reliable Recovery & Safe Rollouts",
-      description:
-        "Regular site backups, pre-update safety checks, and restore readiness so updates stay safe and reversible.",
-      pills: ["Site backups", "Safe updates", "Recovery ready"],
-      mediaNote: "Backup & update workflow",
-      scene: "backup",
-    },
-    6: {
-      badge: "WEB SERVICE",
-      title: "Ongoing Website Maintenance",
-      subtitle: "Fixes, Polish & Continuous Support",
-      description:
-        "Post-launch UI fixes, responsive layout refinements, and ongoing updates as websites grow.",
-      pills: ["Bug fixes", "UI polish", "Ongoing support"],
-      mediaNote: "Maintenance & UI care overview",
-      scene: "maintenance",
+      media: { type: "video", src: "/videos/project-5.mp4" },
     },
   };
 
