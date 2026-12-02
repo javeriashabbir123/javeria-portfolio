@@ -8,6 +8,7 @@ import { SERVICES_DATA } from "@/lib/servicesData";
 import AmbientBackground from "@/components/AmbientBackground";
 import ThemeCord from "@/components/ThemeCord";
 import BackToDoorsButton from "@/components/BackToDoorsButton";
+import UiUxShowcase from "@/components/UiUxShowcase";
 
 interface ProjectMedia {
   type: "image" | "video";
@@ -332,6 +333,40 @@ function ServiceShowcaseContent({
 
   if (!service) {
     notFound();
+  }
+
+  const isUiUx =
+    slug === "ui-ux" || slug === "ui-ux-design" || slug.includes("ui-ux");
+
+  if (isUiUx) {
+    return (
+      <div className="relative min-h-screen flex flex-col text-neutral-900 dark:text-[#ece9e4] transition-colors duration-500 overflow-x-clip">
+        <AmbientBackground />
+
+        <main className="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-8 pb-28">
+          <ThemeCord />
+
+          <UiUxShowcase />
+
+          {/* Bottom-Left Floating Back to Doors Pill */}
+          <div className="fixed bottom-6 left-6 z-40">
+            <BackToDoorsButton slug={service.slug} />
+          </div>
+
+          {/* Bottom-Right Floating Scroll-to-Top Circle Button */}
+          {showScrollTop && (
+            <button
+              type="button"
+              aria-label="Scroll to top"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-white dark:bg-[#2a2725] text-neutral-900 dark:text-white border border-black/15 dark:border-white/15 shadow-xl flex items-center justify-center hover:scale-105 transition cursor-pointer"
+            >
+              <ArrowUp className="w-4 h-4" />
+            </button>
+          )}
+        </main>
+      </div>
+    );
   }
 
   const tagsByIndex = [
